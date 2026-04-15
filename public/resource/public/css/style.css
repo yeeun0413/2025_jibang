@@ -1,0 +1,693 @@
+:root {
+    --b: #3366ff;
+    --y: #fae57c;
+}
+
+* {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1440px !important;
+    padding: 0;
+    margin: 0 auto;
+}
+
+/*로딩 애니메이션*/
+#loading {
+    position: fixed;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.6);
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: display 3s forwards;
+}
+
+#loading .spinner-border {
+    position: absolute;
+    --bs-spinner-width: 200px;
+    --bs-spinner-height: 200px;
+    --bs-spinner-border-width: 8px;
+}
+
+#loading span {
+    position: absolute;
+    font-size: 20px;
+    animation: loading .3s infinite;
+}
+
+@keyframes display {
+    0%, 99% {
+        display: flex;
+    }
+    100% {
+        display: none;
+    }
+}
+
+@keyframes loading {
+    0% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+    }
+}
+
+/*헤더*/
+header {
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+.head {
+    margin: 20px;
+    background: var(--b);
+    width: 100%;
+    height: 75px;
+    border-radius: 100px;
+}
+
+a {
+    text-decoration: none;
+    color: white;
+}
+
+.link {
+    font-size: 20px;
+    position: relative;
+}
+
+.link::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 5px;
+    background: var(--y);
+    bottom: -4px;
+    border-radius: 10px;
+    transform: translateX(-50%);
+    left: 50%;
+    transition: .3s;
+}
+
+.link:hover::before {
+    width: 120%;
+}
+
+.sub-link {
+    position: relative;
+    font-size: 18px;
+}
+
+.sub-link::before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 5px;
+    background: var(--b);
+    bottom: -4px;
+    border-radius: 10px;
+    transform: translateX(-50%);
+    left: 50%;
+    transition: .3s;
+}
+
+.sub-link:hover::before {
+    width: 120%;
+}
+
+.depth {
+    position: relative;
+}
+
+.depth-menu {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    background: white;
+    width: 120px;
+    height: 0;
+    border-radius: 10px;
+    transition: .3s;
+    opacity: 0;
+    transform: translateX(-50%);
+    margin-top: 10px;
+    left: 50%;
+}
+
+.depth:hover .depth-menu {
+    height: 90px;
+    opacity: 1;
+}
+
+/*비주얼 영역*/
+#visual {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+}
+
+.visual-title {
+    font-size: 120px;
+    font-weight: bold;
+    font-family: 'Impact';
+    line-height: 100%;
+    letter-spacing: -.5px;
+}
+
+.visual-sub-title {
+    font-size: 26px;
+    line-height: 110%;
+    margin-top: 15px;
+    color: #666;
+}
+
+.sub-text {
+    color: #999;
+    font-size: 17px;
+    line-height: 100%;
+    margin-top: 35px;
+}
+
+.visual-style {
+    position: absolute;
+    top: 25%;
+}
+
+.number {
+    position: relative;
+    font-weight: bold;
+    font-family: "Impact";
+    font-size: 80px;
+    letter-spacing: -2px;
+    line-height: 100%;
+    width: 100%;
+    height: 45px;
+    overflow: hidden;
+}
+
+.number::before {
+    content: '';
+    position: absolute;
+}
+
+#visual .graphic-1 {
+    position: absolute;
+    background: var(--y);
+    width: 300px;
+    height: 150px;
+    border-radius: 0 100px 100px 0;
+    opacity: 80%;
+    top: 10%;
+}
+
+#visual .graphic-1::before {
+    content: '';
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: var(--b);
+    right: -8%;
+    opacity: 80%;
+    bottom: -20%;
+    border-radius: 100px;
+}
+
+#visual .graphic-2 {
+    position: absolute;
+    background: var(--b);
+    width: 350px;
+    height: 200px;
+    border-radius: 100px 0 0 100px;
+    opacity: 80%;
+    top: 10%;
+    right: 0;
+    z-index: 1;
+}
+
+#visual .visual-img {
+    position: absolute;
+    width: 800px;
+    height: 600px;
+    border-radius: 1000px 0 0 1000px;
+    right: 0;
+    top: 23%;
+}
+
+#visual .visual-img::before {
+    content: '';
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 400px;
+    background: var(--y);
+    opacity: 80%;
+    bottom: -10%;
+    left: 10%;
+}
+
+.visual-1, .visual-2, .visual-3, .visual-4 {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#visual .visual-1 .visual-img {
+    background: url("../../공통/images/02.jpg") center/cover;
+}
+
+#visual .visual-2 .visual-img {
+    background: url("../../공통/images/08.jpg") center/cover;
+}
+
+#visual .visual-3 .visual-img {
+    background: url("../../공통/images/09.jpg") center/cover;
+}
+
+#visual .visual-4 .visual-img {
+    background: url("../../공통/images/02.jpg") center/cover;
+}
+
+#visual .slider {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    animation: slide 12s infinite linear;
+}
+
+#visual .slide {
+    position: absolute;
+    width: calc(100% * 4);
+    display: flex;
+}
+
+@keyframes slide {
+    0% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(0);
+    }
+    30% {
+        transform: translateX(-100%);
+    }
+    55% {
+        transform: translateX(-100%);
+
+    }
+    60% {
+        transform: translateX(-200%);
+    }
+    85% {
+        transform: translateX(-200%);
+    }
+    90% {
+        transform: translateX(-300%);
+        animation-timing-function: step-end;
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+#visual .slide:hover {
+    animation-play-state: paused;
+}
+
+/*판매상품*/
+#sale {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+.en-title {
+    font-size: 70px;
+    font-weight: bold;
+    font-family: 'Impact';
+    line-height: 100%;
+}
+
+.sub-title {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.control-btn label {
+    color: #999;
+    font-size: 18px;
+}
+
+.content-arr .card img {
+    width: 100%;
+    height: 200px;
+}
+
+.category-box {
+    position: relative;
+}
+
+.content-arr {
+    display: none;
+    position: absolute;
+    gap: 20px;
+}
+
+#sale1:checked ~ .category-box > .content-arr:nth-child(1),
+#sale2:checked ~ .category-box > .content-arr:nth-child(2),
+#sale3:checked ~ .category-box > .content-arr:nth-child(3),
+#sale4:checked ~ .category-box > .content-arr:nth-child(4),
+#sale5:checked ~ .category-box > .content-arr:nth-child(5) {
+    display: flex;
+}
+
+
+#sale1:checked ~ .control-btn > label:nth-child(1),
+#sale2:checked ~ .control-btn > label:nth-child(2),
+#sale3:checked ~ .control-btn > label:nth-child(3),
+#sale4:checked ~ .control-btn > label:nth-child(4),
+#sale5:checked ~ .control-btn > label:nth-child(5) {
+    color: black;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+#sale .graphic-1 {
+    position: absolute;
+    width: 300px;
+    height: 140px;
+    background: var(--b);
+    opacity: 80%;
+    border-radius: 0 100px 100px 0;
+    top: 13%;
+}
+
+#sale .graphic-1::before {
+    position: absolute;
+    content: '';
+    width: 180px;
+    height: 100px;
+    background: var(--y);
+    opacity: 80%;
+    border-radius: 0 200px 200px 0;
+    left: 0;
+    bottom: -40%;
+}
+
+#sale .graphic-2 {
+    position: absolute;
+    width: 300px;
+    height: 140px;
+    background: var(--y);
+    right: 0;
+    bottom: 18%;
+    opacity: 80%;
+    border-radius: 100px 0 0 100px;
+}
+
+#sale .graphic-2::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    background: var(--b);
+    opacity: 80%;
+    border-radius: 300px;
+    bottom: -30%;
+    right: 10%;
+}
+
+/*공지사항*/
+#notice {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+}
+
+/*제휴문의*/
+#request {
+    width: 100vw;
+    height: 100vh;
+}
+
+.ko-title {
+    font-size: 40px;
+    font-weight: bold;
+    line-height: 100%;
+    letter-spacing: -2px;
+}
+
+#request .request-card {
+    width: 310px;
+    height: 200px;
+    border-radius: 20px;
+    position: relative;
+}
+
+.request-card > div {
+    position: absolute;
+}
+
+.request-card:nth-child(1) {
+    background: url("../../공통/images/05.jpg") center/cover;
+}
+
+.request-card:nth-child(2) {
+    background: url("../../공통/images/10.JPG") center/cover;
+}
+
+.request-card:nth-child(3) {
+    background: url("../../공통/images/06.jpg") center/cover;
+}
+
+.request-card:nth-child(4) {
+    background: url("../../공통/images/11.JPG") center/cover;
+}
+
+#request .request-card::before {
+    content: '';
+    position: absolute;
+    background: rgba(0, 0, 0, 0.7);
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+}
+
+/*푸터*/
+footer {
+    margin-top: 300px;
+    width: 100vw;
+    height: 400px;
+    background: var(--b);
+    border-radius: 80px 80px 0 0;
+    color: white;
+}
+
+.fa-instagram-square:hover {
+    color: #f395a5;
+}
+
+.fa-facebook-square:hover {
+    color: blue;
+
+}
+
+.fa-discord:hover {
+    color: mediumpurple;
+}
+
+.fa-youtube-square:hover {
+    color: red;
+}
+
+.fa-lines:hover {
+    color: green;
+}
+
+#all {
+    position: relative;
+    width: 100vw;
+    height: 3600px;
+}
+
+#all .category-box img {
+    height: 200px;
+}
+
+#cart {
+    width: 100vw;
+    height: 100vh;
+}
+
+#introduce {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+}
+
+#introduce .card {
+    position: relative;
+    overflow: hidden;
+}
+
+#introduce .card-body {
+    position: relative;
+}
+
+#introduce .card::before {
+    content: '';
+    position: absolute;
+    background: rgba(0, 0, 0, .7);
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+#motto {
+    position: relative;
+}
+
+#motto .image-arr {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#motto .image-title {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    font-size: 24px;
+    font-weight: bold;
+    color: white;
+}
+
+#motto .image-arr::before {
+    content: '';
+    position: absolute;
+    background: rgba(0, 0, 0, .3);
+    width: 100%;
+    height: 100%;
+}
+
+#video {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#video .container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#video video {
+    position: relative;
+}
+
+#video .control {
+    width: 75%;
+    position: absolute;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 30px;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 13%;
+}
+
+#video .controller {
+    position: absolute;
+    top: 13%;
+    right: 5%;
+}
+
+#exampleModal .order-area {
+    width: 100%;
+    height: 600px;
+    overflow-y: scroll;
+}
+
+#exampleModal .modal-dialog {
+    max-width: 1440px !important;
+}
+#manage {
+    height: 5000px;
+    position: relative;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+}
+
+#manage .container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+#manage .card-list {
+    position: relative;
+    top: 5%;
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.all-btn {
+    position: absolute;
+    top: 3%;
+    right: 0;
+}
+#notice-page{
+    height: 5000px;
+    position: relative;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+}
+
+#notice-page .container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+#notice-page .notice-list {
+    position: relative;
+    top: 8%;
+    width: 100%;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.notice-btn {
+    position: absolute;
+    top: 5%;
+    right: 0;
+}
